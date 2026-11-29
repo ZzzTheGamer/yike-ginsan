@@ -1,32 +1,37 @@
-# 一刻
+# Yike (一刻)
 
-一个住在 Mac 桌面上的周日历。拖出一段时间，写下要做的事，再让银桑陪你专注。
+Yike is a weekly time-blocking calendar for macOS, with a focus timer and a little Gin-san from *Gintama* who lives on your desktop. Drag across the calendar to set aside time, write down what you want to do, and start the timer when you're ready.
 
-## 下载
+The app interface is currently in Simplified Chinese. The labels below match what you'll see on screen.
 
-从发布页下载通用版 ZIP，解压后将「一刻.app」拖到桌面或「应用程序」文件夹。发布包采用临时签名，未经 Apple 公证。[下载最新版本](https://github.com/ZzzTheGamer/yike-ginsan/releases/latest)
+## Download
 
-## 使用
+Download the universal ZIP for macOS 13 or later. Unzip it, move `一刻.app` to your Desktop or Applications folder, and double-click to open it. The release runs on Apple silicon and Intel Macs and uses ad hoc signing without Apple notarization. [Download the latest release](https://github.com/ZzzTheGamer/yike-ginsan/releases/latest)
 
-- **安排时间**　在周日历的空白处拖选时段，输入任务并保存。也可以点一下创建半小时时间块，或在编辑窗口点「随机时长」抽取 15–45 分钟。
-- **调整计划**　拖动时间块可改期，拖动底边可调整时长。点击时间块可精确编辑日期与时间，也支持跨天安排。
-- **记录专注**　在时间块中开始计时，可以暂停、继续或标记完成。完成任务可获得银币，在万事屋奖品铺兑换收藏。
-- **桌面银桑**　点击银桑可以打开周日历，拖动可改变站位，右键可隐藏。菜单栏「银桑」可再次显示桌面角色。
+## Plan your first block
 
-日历和计时记录保存在本机的 `~/Library/Application Support/local.yike.MomentBlock/`。桌面位置及收藏记录由 macOS 用户偏好设置保存。
+1. **Pick a time.** Drag across an empty part of the weekly calendar, or click once for a 30-minute block. To let the app choose a duration between 15 and 45 minutes, select **随机时长**.
+2. **Add a task.** Type what you want to do, then choose **添加到日历** to save. Drag the block to reschedule it or drag its bottom edge to change its duration. Click the block to edit its exact start and end times, even when it spans midnight.
+3. **Start a focus session.** Click the saved block and choose **开始计时**. You can pause and resume the timer, or choose **标记完成** on the block to check it off directly. Completed tasks earn silver coins. In the calendar toolbar, open **… → 奖品铺** to exchange them for collectibles.
 
-## 在 Mac 上构建
+Click Gin-san to bring the calendar back, drag him to a new spot, or right-click him to hide him. To bring him back, choose **银桑 → 显示桌面银桑** in the menu bar.
 
-需要 macOS 13 或更新版本和带 macOS 13 或更新 SDK 的 Xcode Command Line Tools。首次安装工具可运行 `xcode-select --install`。在仓库根目录构建并打开应用。
+## Local data
+
+Yike stores calendar entries and focus sessions in `~/Library/Application Support/local.yike.MomentBlock/`. The desktop companion's position and your collectibles are saved in macOS user preferences.
+
+## Build from source
+
+On a Mac running macOS 13 or later, install the Xcode Command Line Tools with a macOS 13 or newer SDK. If you haven't installed the tools yet, run `xcode-select --install`. From the repository root, build and open the app with these commands.
 
 ```sh
 ./Scripts/build.zsh
 open "dist/一刻.app"
 ```
 
-构建脚本生成同时包含 Apple silicon 与 Intel 代码的通用应用，并完成本机临时签名。可以将应用复制到桌面或「应用程序」文件夹。
+The build script compiles both Apple silicon and Intel versions, combines them into a universal app, and applies an ad hoc signature.
 
-下列命令运行日历、计时、奖励和桌面角色的回归检查。
+Run the calendar, timer, rewards, and desktop companion regression checks with the test script.
 
 ```sh
 ./Scripts/test.zsh
